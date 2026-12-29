@@ -29,6 +29,8 @@
   #gelap { position: absolute; inset: 0; pointer-events: none; }
   #gelap.mulai { background: linear-gradient(90deg, rgba(18, 10, 14, .5), rgba(18, 10, 14, 0) 52%); } #gelap.tentang { background: rgba(12, 7, 9, .72); } #gelap.toko { background: rgba(12, 7, 9, .66); }
   #gelap.menang { background: linear-gradient(90deg, rgba(16, 9, 12, .72), rgba(16, 9, 12, .1) 58%, rgba(16, 9, 12, 0)); } #gelap.kalah { background: linear-gradient(90deg, rgba(24, 5, 7, .8), rgba(30, 4, 6, .3) 60%, rgba(30, 4, 6, .38)); }
+  /* Papan kayu yang diteruskan dari tepi area 16:9 sampai tepi layar, di layar yang lebih lebar. */
+  #papan-sisi { position: absolute; inset: 0; pointer-events: none; } #papan-sisi > div { position: absolute; left: 0; right: 0; background: #2b1a12 repeat-x; } #papan-sisi:not(.bawah) > .di-bawah { display: none; }
   #pindah { position: absolute; inset: 0; background: var(--gelap); opacity: 0; pointer-events: none; }
   .tirai, .penuh, .mulai, .akhir, .isi-papan { inset: 0; }
   .lain { font: 700 40px "Grenze Tempur", Georgia, serif; color: #f3e3be; } #panggung .lain * { line-height: 1; }
