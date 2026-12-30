@@ -27,6 +27,7 @@
   .gambar { left: 0; top: 0; width: 100%; height: 100%; }
   /* Layar mulai, Credits, menang, kalah, dan toko: rancangan aset-tokoh/layar-lain/. Penggelapnya selebar layar, isinya di area 16:9. */
   #gelap { position: absolute; inset: 0; pointer-events: none; }
+  #datar { position: absolute; inset: 0; pointer-events: none; background: #140a0c; } #datar img { display: block; width: 100%; height: 100%; object-fit: cover; }
   #gelap.mulai { background: linear-gradient(90deg, rgba(18, 10, 14, .5), rgba(18, 10, 14, 0) 52%); } #gelap.tentang { background: rgba(12, 7, 9, .72); } #gelap.toko { background: rgba(12, 7, 9, .66); }
   #gelap.menang { background: linear-gradient(90deg, rgba(16, 9, 12, .72), rgba(16, 9, 12, .1) 58%, rgba(16, 9, 12, 0)); } #gelap.kalah { background: linear-gradient(90deg, rgba(24, 5, 7, .8), rgba(30, 4, 6, .3) 60%, rgba(30, 4, 6, .38)); }
   /* Papan kayu yang diteruskan dari tepi area 16:9 sampai tepi layar, di layar yang lebih lebar. */
@@ -101,6 +102,18 @@
   #tempur .t-foto { overflow: hidden; }
   #tempur .t-nama { left: 13px; right: 13px; bottom: 14px; height: 32px; font-size: 29px; line-height: 29px; text-align: center; color: #2a1809; background: linear-gradient(#e9d7a8, #cdb37c); box-shadow: 0 -2px 0 rgba(60, 36, 16, .55); }
   #tempur .sempit .t-nama { left: 8px; right: 8px; font-size: 26px; } #tempur .sempit .t-hitung { font-size: 66px; } #tempur .sempit[data-keadaan=tertutup] .t-hitung { font-size: 32px; }
+  /* Bonus wave: nama yang panjang dirapatkan, dan wajah pinjaman diberi warna modelnya. */
+  #tempur .t-nama span { left: -20px; right: -20px; }
+  #tempur [data-aksi=pandai_besi] .t-foto { filter: grayscale(.9) brightness(.8) sepia(.12) hue-rotate(190deg) saturate(2.2); } #tempur [data-aksi=penyembuh] .t-foto { filter: sepia(1) hue-rotate(70deg) saturate(1.6); } #tempur [data-aksi=penunggang] .t-foto { filter: sepia(1) hue-rotate(-45deg) saturate(3); } #tempur [data-aksi=zirah_berat] .t-foto { filter: grayscale(.9) brightness(.85) contrast(1.15); } #tempur [data-aksi=panglima] .t-foto { filter: sepia(1) saturate(3.2) hue-rotate(-8deg); }
+  /* Layar tamat: letaknya dari tata letak, warna dan urutan geraknya dari aset-tokoh/layar-tamat/CONTOH.md. Gayanya sendiri adalah keadaan akhirnya. */
+  #gelap.tamat { background: rgba(10, 4, 8, .7); } .tamat { line-height: 1; } .tamat .kosong { background: #d9c493; } .tamat .papan { font-size: 52px !important; }
+  .tamat-kertas { filter: drop-shadow(0 14px 22px rgba(0, 0, 0, .55)); animation: tamat-buka 1.15s cubic-bezier(.3, .05, .25, 1) .25s both; } .tamat-rol { filter: drop-shadow(0 8px 12px rgba(0, 0, 0, .6)); animation: tamat-kiri 1.15s cubic-bezier(.3, .05, .25, 1) .25s both; } .tamat-rol.kanan { animation-name: tamat-kanan; }
+  .tamat-judul { font-size: 56px; text-align: center; color: #7c1d14; animation: tamat-muncul .5s 1.25s both; } .tamat-kalimat { font-size: 42px; text-align: center; color: #3a1a10; animation: tamat-muncul .5s 2.3s both; } .tamat-kalimat.kedua { animation-delay: 4.3s; }
+  .tamat-panel { animation: tamat-lukis .9s ease-out 1.6s both; } .tamat-panel.kedua { animation-delay: 3.6s; } .tamat [data-aksi=tutup] { animation: tamat-naik .4s 5.2s both; }
+  @keyframes tamat-buka { from { clip-path: inset(-40px 50%); } to { clip-path: inset(-40px 0); } } @keyframes tamat-kiri { from { transform: translateX(700px); } to { transform: none; } } @keyframes tamat-kanan { from { transform: translateX(-700px); } to { transform: none; } }
+  @keyframes tamat-lukis { from { clip-path: inset(0 100% 0 0); opacity: .2; } to { clip-path: inset(0); opacity: 1; } } @keyframes tamat-muncul { from { opacity: 0; } } @keyframes tamat-naik { from { opacity: 0; transform: translateY(26px); } }
+  #panggung .tamat[data-lengkap] > * { animation: none; } @media (prefers-reduced-motion: reduce) { #panggung .tamat > * { animation: none; } }
+  .jendela[data-benda=arwah] .kertas-jendela > .gambar { filter: sepia(1) hue-rotate(165deg) saturate(3.2) brightness(1.05) drop-shadow(0 4px 3px rgba(60, 30, 10, .5)); }
   #tempur .t-panah { right: 4px; bottom: 2px; width: 58px; height: 58px; background: #1c2a10; clip-path: polygon(50% 0, 100% 50%, 72% 50%, 72% 100%, 28% 100%, 28% 50%, 0 50%); }
   #tempur .t-panah::before { content: ''; position: absolute; inset: 0; background: linear-gradient(#d9f5a8, #5e9e33); clip-path: inherit; transform: scale(.8); transform-origin: 50% 54%; }
   #tempur .t-biaya { left: -9px; top: -9px; width: 56px; height: 56px; } #tempur .t-harga { inset: 0; font-size: 35px; line-height: 53px; text-align: center; text-shadow: 0 2px 0 #3a0b07; }
@@ -111,7 +124,7 @@
   #tempur [data-keadaan=jeda] .t-gelap { opacity: 1; background: conic-gradient(rgba(14, 9, 12, .3) var(--jeda), rgba(14, 9, 12, .8) 0); } #tempur [data-keadaan=jeda] .t-hitung { display: flex; }
   #tempur [data-keadaan=tertutup] { cursor: default; } #tempur [data-keadaan=tertutup] .t-isi { filter: grayscale(1) brightness(.42); } #tempur [data-keadaan=tertutup] .t-tutup { display: block; } #tempur [data-keadaan=tertutup] .t-hitung { display: flex; font-size: 36px; line-height: .95; } #tempur [data-keadaan=tertutup] .t-biaya { display: none; }
   /* Emas dan tombol barang di kanan atas. */
-  #tempur :is(.t-emas, .t-barang) { border-radius: 12px; background: linear-gradient(rgba(59, 42, 34, .94), rgba(39, 26, 20, .94)); box-shadow: inset 0 0 0 4px #6b5038, 0 4px 0 #160c08; } #tempur .t-emas .t-teks { left: 66px; top: 10px; font-size: 44px; color: #ffe08a; }
+  #tempur .t-barang { border-radius: 12px; background: linear-gradient(rgba(59, 42, 34, .94), rgba(39, 26, 20, .94)); box-shadow: inset 0 0 0 4px #6b5038, 0 4px 0 #160c08; }
   #tempur .t-barang { cursor: pointer; -webkit-tap-highlight-color: transparent; } #tempur .t-barang[data-keadaan=siap] { box-shadow: inset 0 0 0 4px #d79a3c, 0 4px 0 #160c08, 0 0 16px rgba(255, 180, 70, .5); } #tempur .t-barang[data-keadaan=penuh] .t-isi { filter: brightness(.62); } #tempur .t-barang[data-keadaan=habis] .t-isi { filter: grayscale(.8) brightness(.55); }
   #tempur .t-jumlah { right: 12px; bottom: 24px; font-size: 40px; color: #ffe9b8; text-shadow: 0 3px 0 #1a0e08, 0 0 6px #1a0e08, 0 0 6px #1a0e08; } #tempur .t-barang::before, #tempur .t-barang::after { content: ''; position: absolute; top: 46px; width: 11px; height: 11px; border: solid #e2cfa4; border-width: 4px 4px 0 0; } #tempur .t-barang::before { left: 11px; transform: rotate(-135deg); } #tempur .t-barang::after { right: 11px; transform: rotate(45deg); }
   #tempur .t-titik { left: 0; right: 0; bottom: 12px; display: flex; justify-content: center; gap: 9px; } #tempur .t-titik i { position: static; width: 9px; height: 9px; border-radius: 50%; background: #6b5038; } #tempur .t-titik .isi { background: #ffc04d; }
@@ -128,6 +141,7 @@
 <div id="layar">
   <canvas id="medan"></canvas>
   <div id="tepi" hidden></div>
+  <div id="datar" hidden></div>
   <div id="gelap"></div>
   <div id="panggung" hidden></div>
   <div id="genting" hidden></div>
